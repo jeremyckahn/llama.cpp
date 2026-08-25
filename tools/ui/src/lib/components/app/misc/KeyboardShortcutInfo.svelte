@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { ArrowBigUp } from '@lucide/svelte';
+	import { getModKeyLabel } from '$lib/utils';
 
 	interface Props {
 		keys: string[];
@@ -14,14 +15,15 @@
 	let variantClasses = $derived(
 		variant === 'destructive' ? 'text-destructive' : 'text-muted-foreground'
 	);
+	let modLabel = $derived(getModKeyLabel('symbol'));
 </script>
 
 <kbd class="{baseClasses} {variantClasses} {className}">
 	{#each keys as key, index (index)}
 		{#if key === 'shift'}
 			<ArrowBigUp class="h-1 w-1 {variant === 'destructive' ? 'text-destructive' : ''} -mr-1" />
-		{:else if key === 'cmd'}
-			<span class={variant === 'destructive' ? 'text-destructive' : ''}>⌘</span>
+		{:else if key === 'cmd' || key === 'mod'}
+			<span class={variant === 'destructive' ? 'text-destructive' : ''}>{modLabel}</span>
 		{:else}
 			{key.toUpperCase()}
 		{/if}

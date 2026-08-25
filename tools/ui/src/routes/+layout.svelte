@@ -140,6 +140,13 @@
 	// Global keyboard shortcuts
 	const { handleKeydown } = useKeyboardShortcuts({
 		editActiveConversation: () => chatSidebar?.editActiveConversation?.(),
+		exportActiveConversation: () => {
+			const activeId = page.params.id;
+
+			if (activeId) {
+				void conversationsStore.downloadConversation(activeId);
+			}
+		},
 		navigateToNextConversation: () => navigateToConversation(1),
 		navigateToNextTab: () => navigateToTab(1),
 		navigateToPrevConversation: () => navigateToConversation(-1),

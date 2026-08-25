@@ -49,6 +49,7 @@
 		findMentionToken,
 		getConversationModel,
 		isIMEComposing,
+	isModKey,
 		isOffsetInCodeBlock,
 		parseClipboardContent,
 		uuid
@@ -289,7 +290,7 @@
 		}
 
 		if (event.key === KeyboardKey.ENTER && !event.shiftKey && !isIMEComposing(event)) {
-			const isModifier = event.ctrlKey || event.metaKey;
+			const isModifier = isModKey(event);
 			const sendOnEnter = currentConfig.sendOnEnter !== false;
 
 			// Caret inside a fenced code block (closed, or still open
