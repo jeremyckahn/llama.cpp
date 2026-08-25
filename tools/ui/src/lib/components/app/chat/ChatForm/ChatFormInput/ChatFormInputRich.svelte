@@ -10,6 +10,7 @@
 		domMatchesTokens,
 		highlightCode,
 		isIMEComposing,
+		isModKey,
 		isOffsetInCodeBlock,
 		leadingBadgeEdgeOffset,
 		rangeToTextOffset,
@@ -549,7 +550,7 @@
 	 * create the transient before-block hatch.
 	 */
 	function handleKeydown(event: KeyboardEvent) {
-		const mod = event.ctrlKey || event.metaKey;
+		const mod = isModKey(event);
 
 		if (mod && !event.altKey && !isComposing && rootElement) {
 			const key = event.key.toLowerCase();

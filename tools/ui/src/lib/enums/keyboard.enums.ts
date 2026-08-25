@@ -17,6 +17,8 @@ export enum KeyboardKey {
 	K_LOWER = 'k',
 	O_LOWER = 'o',
 	O_UPPER = 'O',
+	S_LOWER = 's',
+	S_UPPER = 'S',
 	SPACE = ' ',
 	TAB = 'Tab',
 	X_LOWER = 'x',

@@ -259,7 +259,7 @@
 						icon: Pencil,
 						label: 'Edit',
 						onclick: handleEdit,
-						shortcut: ['shift', 'cmd', 'e']
+						shortcut: ['shift', 'mod', 'e']
 					},
 					{
 						icon: Download,
@@ -268,7 +268,7 @@
 							e.stopPropagation();
 							conversationsStore.downloadConversation(conversation.id);
 						},
-						shortcut: ['shift', 'cmd', 's']
+						shortcut: ['shift', 'mod', 's']
 					},
 					{
 						icon: ListChecks,
@@ -280,7 +280,7 @@
 						label: 'Delete',
 						onclick: handleDelete,
 						separator: true,
-						shortcut: ['shift', 'cmd', 'd'],
+						shortcut: ['shift', 'mod', 'd'],
 						variant: 'destructive'
 					}
 				]}

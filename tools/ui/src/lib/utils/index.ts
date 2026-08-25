@@ -350,3 +350,6 @@ export { remToPx } from './css';
 
 // Audio format helper (used by agentic store and chat service)
 export { getAudioInputFormat } from './audio-format';
+
+// Platform detection utilities
+export { isMacPlatform, isModKey, getModKeyLabel } from './platform';

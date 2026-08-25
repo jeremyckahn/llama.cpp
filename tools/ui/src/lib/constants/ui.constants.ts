@@ -59,10 +59,10 @@ export const SIDEBAR_ACTIONS_ITEMS: DesktopIconStripItem[] = [
 	{
 		action: SidebarAction.NEW_CHAT,
 		icon: SquarePen,
-		keys: ['shift', 'cmd', 'o'],
+		keys: ['shift', 'mod', 'o'],
 		tooltip: 'New chat'
 	},
-	{ icon: Search, keys: ['cmd', 'k'], tooltip: 'Search' },
+	{ icon: Search, keys: ['mod', 'k'], tooltip: 'Search' },
 	{
 		activeRouteId: '/mcp-servers',
 		icon: McpLogo,

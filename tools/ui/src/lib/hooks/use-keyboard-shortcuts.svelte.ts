@@ -2,10 +2,12 @@ import { page } from '$app/state';
 import { NEW_CHAT_TAB_ID } from '$lib/constants';
 import { KeyboardKey } from '$lib/enums';
 import { conversationsStore, settingsStore, tabsStore } from '$lib/stores';
+import { isModKey } from '$lib/utils';
 
 interface KeyboardShortcutsCallbacks {
 	activateSearchMode?: () => void;
 	editActiveConversation?: () => void;
+	exportActiveConversation?: () => void;
 	onSearchActivated?: () => void;
 	deleteActiveConversation?: () => void;
 	navigateToPrevConversation?: () => void;
@@ -17,43 +19,43 @@ interface KeyboardShortcutsCallbacks {
 
 export function useKeyboardShortcuts(callbacks: KeyboardShortcutsCallbacks) {
 	function handleKeydown(event: KeyboardEvent) {
-		const isCmdOrCtrl = event.metaKey || event.ctrlKey;
+		if (event.defaultPrevented) return;
 
-		if (isCmdOrCtrl && event.key === KeyboardKey.K_LOWER) {
+		const mod = isModKey(event);
+		const key = event.key.toLowerCase();
+
+		if (mod && !event.shiftKey && !event.altKey && key === 'k') {
 			event.preventDefault();
 			callbacks.activateSearchMode?.();
 			callbacks.onSearchActivated?.();
+			return;
 		}
 
-		if (isCmdOrCtrl && event.key === KeyboardKey.B_LOWER) {
+		if (mod && !event.shiftKey && !event.altKey && key === 'b') {
 			event.preventDefault();
 			callbacks.toggleSidebar?.();
+			return;
 		}
 
-		if (
-			isCmdOrCtrl &&
-			event.shiftKey &&
-			(event.key === KeyboardKey.O_LOWER || event.key === KeyboardKey.O_UPPER)
-		) {
+		if (mod && event.shiftKey && !event.altKey && key === 'o') {
 			event.preventDefault();
-
 			void conversationsStore.openNewChat();
+			return;
 		}
 
-		if (event.shiftKey && isCmdOrCtrl && event.key === KeyboardKey.E_UPPER) {
+		if (mod && event.shiftKey && !event.altKey && key === 'e') {
 			event.preventDefault();
 			callbacks.editActiveConversation?.();
+			return;
 		}
 
-		if (
-			event.shiftKey &&
-			isCmdOrCtrl &&
-			(event.key === KeyboardKey.X_LOWER || event.key === KeyboardKey.X_UPPER)
-		) {
-			// several components register this shortcut; only let the first handler
-			// act so the synchronous navigation does not cascade-close every tab
-			if (event.defaultPrevented) return;
+		if (mod && event.shiftKey && !event.altKey && key === 's') {
+			event.preventDefault();
+			callbacks.exportActiveConversation?.();
+			return;
+		}
 
+		if (mod && event.shiftKey && !event.altKey && key === 'x') {
 			// close-tab only makes sense with conversation tabs enabled
 			if (!settingsStore.config.conversationTabs) return;
 
@@ -65,35 +67,37 @@ export function useKeyboardShortcuts(callbacks: KeyboardShortcutsCallbacks) {
 			if (activeId) {
 				void tabsStore.close(activeId, activeId);
 			}
+			return;
 		}
 
-		if (
-			isCmdOrCtrl &&
-			event.shiftKey &&
-			(event.key === KeyboardKey.D_LOWER || event.key === KeyboardKey.D_UPPER)
-		) {
+		if (mod && event.shiftKey && !event.altKey && key === 'd') {
 			event.preventDefault();
 			callbacks.deleteActiveConversation?.();
+			return;
 		}
 
-		if (isCmdOrCtrl && event.shiftKey && event.key === KeyboardKey.ARROW_UP) {
+		if (mod && event.shiftKey && !event.altKey && (event.key === KeyboardKey.ARROW_UP || key === 'arrowup')) {
 			event.preventDefault();
 			callbacks.navigateToPrevConversation?.();
+			return;
 		}
 
-		if (isCmdOrCtrl && event.shiftKey && event.key === KeyboardKey.ARROW_DOWN) {
+		if (mod && event.shiftKey && !event.altKey && (event.key === KeyboardKey.ARROW_DOWN || key === 'arrowdown')) {
 			event.preventDefault();
 			callbacks.navigateToNextConversation?.();
+			return;
 		}
 
-		if (isCmdOrCtrl && event.altKey && event.shiftKey && event.code === KeyboardKey.BRACKET_LEFT) {
+		if (mod && event.altKey && event.shiftKey && event.code === KeyboardKey.BRACKET_LEFT) {
 			event.preventDefault();
 			callbacks.navigateToPrevTab?.();
+			return;
 		}
 
-		if (isCmdOrCtrl && event.altKey && event.shiftKey && event.code === KeyboardKey.BRACKET_RIGHT) {
+		if (mod && event.altKey && event.shiftKey && event.code === KeyboardKey.BRACKET_RIGHT) {
 			event.preventDefault();
 			callbacks.navigateToNextTab?.();
+			return;
 		}
 	}
 
